@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Speaking Coach — Did You...? &amp; 3rd Person</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-soft: #f9fbfa;
+      --text: #16241d;
+      --muted: #55665d;
+      --primary: #14532d;
+      --primary-hover: #166534;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --gold: #b45309;
+      --gold-soft: #fffbeb;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --border: #dce5df;
+      --shadow: 0 10px 30px rgba(20, 83, 45, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #e8f1eb 0%, var(--bg) 280px);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #1e3a2f 65%, #7f1d1d 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.22rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      margin: 14px 0 6px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: 2px solid rgba(20, 83, 45, 0.25);
+      border-color: var(--primary);
+    }
+
+    .vocab-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .vocab-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .vocab-chip:hover {
+      background: #e6f2ea;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .rules-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .rule-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    .rule-box strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .challenge-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-green {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .pill-amber {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid #fde68a;
+    }
+
+    .prompt-box {
+      background: #f2f7f4;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    .prompt-main {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+
+    .prompt-sub {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-record {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-record:hover:not(:disabled) {
+      background: #991b1b;
+    }
+
+    .btn-secondary {
+      background: #e9efec;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #dce5e0;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f0fdf4;
+    }
+
+    .status-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .rec-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+      height: 38px;
+    }
+
+    .readonly-transcript {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8faf9;
+      border: 1px dashed #9fb2a7;
+      color: var(--text);
+      font-size: 0.92rem;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .score-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .score-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .score-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .feedback-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+
+    .feedback-list li {
+      margin-bottom: 6px;
+    }
+
+    .word-trainer-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .word-card {
+      border: 1px solid #fecaca;
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .word-card.fixed {
+      border-color: #bbf7d0;
+      background: var(--success-soft);
+    }
+
+    .word-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .word-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .consent-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 10px;
+    }
+
+    .consent-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .consent-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .receipt-box {
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 12px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      margin-top: 10px;
+    }
+
+    .alert-warn {
+      background: var(--gold-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+
+    .alert-ok {
+      background: var(--success-soft);
+      border: 1px solid #86efac;
+      color: #14532d;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">CHRISTMAS SPEAKING PRACTICE • PAST TENSE WITH "DID" &amp; 3RD PERSON</div>
+      <h1>Christmas Speaking Coach</h1>
+      <p>
+        Practice answering <strong>Did you...?</strong> questions in the past tense and reporting someone else's Christmas in the <strong>third person</strong>. Record your voice, check your word count and pronunciation, and get your score.
+      </p>
+    </header>
+
+    <!-- Student Info & Quick Guide -->
+    <section class="card">
+      <h2>1. Student Information &amp; Quick Guide</h2>
+      <div class="grid-2">
+        <div>
+          <label for="studentName">Full Name (Nombre completo) *</label>
+          <input type="text" id="studentName" placeholder="e.g., Ana María Gómez" />
+        </div>
+        <div>
+          <label for="studentSection">Section / Group (Sección o grupo) *</label>
+          <input type="text" id="studentSection" placeholder="e.g., Basic English - Group B" />
+        </div>
+      </div>
+
+      <div class="rules-strip">
+        <div class="rule-box">
+          <strong>Minimum Word Goal</strong>
+          At least <strong>15 words</strong> in Challenge 1 and <strong>20 words</strong> in Challenge 2 (<strong>35 words total</strong>). Short answers lower your score.
+        </div>
+        <div class="rule-box">
+          <strong>Pronunciation Check</strong>
+          Each unclear or mispronounced word deducts <strong>0.7 pts</strong> (out of 10). You can listen and practice single words afterward.
+        </div>
+        <div class="rule-box">
+          <strong>1st &amp; 3rd Person</strong>
+          Use <em>Yes, I did / No, I didn't</em> + past details in Challenge 1, and <em>He / She / My mom + past verb / didn't</em> in Challenge 2.
+        </div>
+      </div>
+
+      <h3>Click any holiday phrase to hear its English pronunciation:</h3>
+      <div class="vocab-grid" id="vocabChips"></div>
+      <div id="browserSupportNote" class="alert-warn hidden"></div>
+    </section>
+
+    <!-- Challenge 1 -->
+    <section class="card" id="challenge1Card">
+      <div class="challenge-header">
+        <h2>2. Challenge 1: Understand "Did" &amp; Answer (1st Person)</h2>
+        <span class="pill pill-amber" id="c1WordBadge">0 / 15 words min</span>
+      </div>
+
+      <p class="muted">
+        Listen to the Christmas question, then record your answer in English. Start with <strong>Yes, I did</strong> or <strong>No, I didn't</strong> and add details about what you did or didn't do last Christmas.
+      </p>
+
+      <div class="grid-2">
+        <div>
+          <label for="questionSelect">Choose a Christmas question:</label>
+          <select id="questionSelect">
+            <option value="Did you visit relatives last Christmas?">Did you visit relatives last Christmas?</option>
+            <option value="Did you decorate a Christmas tree last year?">Did you decorate a Christmas tree last year?</option>
+            <option value="Did you bake cookies or make special food for Christmas?">Did you bake cookies or make special food for Christmas?</option>
+            <option value="Did you watch Christmas movies or go to a holiday party?">Did you watch Christmas movies or go to a holiday party?</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button type="button" class="btn-outline" id="playQuestionBtn" style="width:100%; justify-content:center;">
+            🔊 Listen to the Question
+          </button>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <p class="prompt-main" id="activeQuestionText">Did you visit relatives last Christmas?</p>
+        <p class="prompt-sub">
+          Model: <em>"Yes, I did. I visited my grandparents and cousins, and we ate dinner together."</em> or <em>"No, I didn't travel, but I stayed home and watched movies."</em>
+        </p>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-record" id="recBtn1">🎤 Start Recording (Challenge 1)</button>
+        <button type="button" class="btn-secondary" id="stopBtn1" disabled>⏹ Stop</button>
+        <button type="button" class="btn-secondary" id="toggleTrans1" disabled>👁 Show Transcript (Read-Only)</button>
+      </div>
+
+      <div class="status-bar">
+        <span id="status1">Ready to record Challenge 1.</span>
+        <span id="timer1">00:00</span>
+      </div>
+
+      <audio id="audio1" controls class="hidden"></audio>
+      <div id="transcriptBox1" class="readonly-transcript hidden"></div>
+    </section>
+
+    <!-- Challenge 2 -->
+    <section class="card" id="challenge2Card">
+      <div class="challenge-header">
+        <h2>3. Challenge 2: Report Someone's Christmas (3rd Person)</h2>
+        <span class="pill pill-amber" id="c2WordBadge">0 / 20 words min</span>
+      </div>
+
+      <p class="muted">
+        Talk about a family member, friend, or classmate last Christmas using <strong>third person</strong> (<strong>he, she, my mom, my brother, my friend</strong>). Include at least <strong>two things they did</strong> and <strong>one thing they didn't do</strong>.
+      </p>
+
+      <div class="prompt-box">
+        <p class="prompt-main">Tell us about someone else's Christmas in the past tense (at least 20 words).</p>
+        <p class="prompt-sub">
+          Model: <em>"Last Christmas, my mom baked cookies and decorated the living room. She didn't work on December 25th, and she visited my aunt."</em>
+        </p>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-record" id="recBtn2">🎤 Start Recording (Challenge 2)</button>
+        <button type="button" class="btn-secondary" id="stopBtn2" disabled>⏹ Stop</button>
+        <button type="button" class="btn-secondary" id="toggleTrans2" disabled>👁 Show Transcript (Read-Only)</button>
+      </div>
+
+      <div class="status-bar">
+        <span id="status2">Ready to record Challenge 2.</span>
+        <span id="timer2">00:00</span>
+      </div>
+
+      <audio id="audio2" controls class="hidden"></audio>
+      <div id="transcriptBox2" class="readonly-transcript hidden"></div>
+    </section>
+
+    <!-- Evaluate Button -->
+    <section class="card" style="text-align:center;">
+      <button type="button" class="btn-primary" id="evaluateBtn" style="padding:13px 24px; font-size:1rem;">
+        📊 Evaluate My Speaking &amp; Calculate Score
+      </button>
+      <p class="muted" style="margin:8px 0 0;">
+        Complete both recordings first to generate your grammar, fluency, word count, and pronunciation feedback.
+      </p>
+      <div id="evalWarning" class="alert-warn hidden"></div>
+    </section>
+
+    <!-- Results & Word Trainer -->
+    <section class="card hidden" id="resultsSection">
+      <div class="challenge-header">
+        <h2>4. Your Evaluation &amp; Pronunciation Feedback</h2>
+        <span class="pill pill-green" id="totalWordsPill">Total: 0 words</span>
+      </div>
+
+      <div class="scores-grid">
+        <div class="score-box">
+          <div class="score-value" id="finalScoreVal">0.0 / 10</div>
+          <div class="score-label">Final Score</div>
+        </div>
+        <div class="score-box">
+          <div class="score-value" id="grammarScoreVal">0.0 / 10</div>
+          <div class="score-label">Grammar ("Did" &amp; 3rd Person)</div>
+        </div>
+        <div class="score-box">
+          <div class="score-value" id="fluencyScoreVal">0.0 / 10</div>
+          <div class="score-label">Fluency &amp; Word Count</div>
+        </div>
+        <div class="score-box">
+          <div class="score-value" id="pronScoreVal">0.0 / 10</div>
+          <div class="score-label">Pronunciation</div>
+        </div>
+      </div>
+
+      <h3>Detailed Feedback</h3>
+      <ul class="feedback-list" id="feedbackList"></ul>
+
+      <h3>Word-by-Word Pronunciation Trainer</h3>
+      <p class="muted">
+        Words flagged for low clarity or mispronunciation deduct <strong>0.7 points</strong> each from your Pronunciation score. Listen to the model and practice recording the word alone.
+      </p>
+      <div id="wordTrainerContainer" class="word-trainer-list"></div>
+
+      <!-- Student Choice: Send Result & Audio to Teacher -->
+      <h3>5. Send Result &amp; Audio to Teacher (Optional Choice)</h3>
+      <p class="muted">
+        You decide whether to send your speaking score, transcripts, and both audio recordings to your teacher's email (<strong>ar17071@ues.edu.sv</strong>) or only keep/copy your receipt for Google Classroom.
+      </p>
+
+      <div class="consent-box">
+        <label class="consent-label" for="sendToTeacherConsent">
+          <input type="checkbox" id="sendToTeacherConsent" />
+          <span>
+            Yes, I want to send my evaluation results and both recorded audios (Challenge 1 &amp; Challenge 2) to <strong>ar17071@ues.edu.sv</strong> for grading/review.
+          </span>
+        </label>
+        <p class="muted" style="margin:6px 0 0 28px; font-size:0.84rem;">
+          If left unchecked, nothing will be sent to the teacher's email; you can still copy your receipt below.
+        </p>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="submitSheetBtn">✉️ Send Result &amp; Audio to Teacher</button>
+        <button type="button" class="btn-outline" id="copyReceiptBtn">📋 Copy Receipt for Classroom</button>
+      </div>
+      <div id="submitStatus" class="hidden"></div>
+      <div id="receiptBox" class="receipt-box"></div>
+    </section>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFClQEzDsVpN5sQjEdCUx9tNGc-liccEeguxx_gARFZIpJKcc2rbR4sN0MXWOfOAOB/exec";
+    const TEACHER_EMAIL = "ar17071@ues.edu.sv";
+
+    const MIN_WORDS_C1 = 15;
+    const MIN_WORDS_C2 = 20;
+    const PRON_PENALTY_PER_WORD = 0.7;
+
+    const VOCAB_PHRASES = [
+      "decorated the Christmas tree",
+      "visited relatives",
+      "baked cookies",
+      "wrapped gifts",
+      "watched Christmas movies",
+      "went to a party",
+      "didn't travel",
+      "didn't work",
+      "She visited her family",
+      "He baked cookies"
+    ];
+
+    const COMMON_ENGLISH_WORDS = new Set([
+      "i", "you", "he", "she", "it", "we", "they", "my", "your", "his", "her", "its", "our", "their",
+      "did", "didn't", "didnt", "do", "does", "was", "were", "had", "have", "has", "went", "go", "going",
+      "ate", "eat", "eating", "visited", "visit", "visiting", "decorated", "decorate", "decorating",
+      "baked", "bake", "baking", "wrapped", "wrap", "wrapping", "watched", "watch", "watching",
+      "gave", "give", "got", "get", "made", "make", "stayed", "stay", "traveled", "travel",
+      "worked", "work", "bought", "buy", "sang", "sing", "listened", "listen", "played", "play",
+      "cleaned", "clean", "cooked", "cook", "saw", "see", "came", "come", "took", "take",
+      "last", "christmas", "eve", "day", "year", "night", "weekend", "family", "relatives",
+      "parents", "mom", "mother", "dad", "father", "brother", "sister", "cousins", "grandparents",
+      "friends", "friend", "tree", "gifts", "presents", "cookies", "tamales", "dinner", "food",
+      "movies", "movie", "party", "parties", "home", "house", "church", "carols", "music",
+      "reindeer", "santa", "claus", "stockings", "ornaments", "lights", "turkey", "eggnog", "holiday",
+      "holidays", "celebrate", "celebrated", "celebration", "snow", "snowman", "winter", "december",
+      "a", "an", "the", "and", "but", "or", "so", "because", "with", "for", "to", "in", "on", "at",
+      "of", "from", "there", "here", "very", "really", "too", "also", "then", "when", "some",
+      "many", "much", "all", "together", "special", "new", "big", "small", "good", "great", "nice",
+      "happy", "fun", "yes", "no", "not", "about", "lot", "lots"
+    ]);
+
+    const state = {
+      1: {
+        audioBlob: null,
+        audioUrl: "",
+        transcript: "",
+        words: [],
+        durationSec: 0,
+        visibleTranscript: false
+      },
+      2: {
+        audioBlob: null,
+        audioUrl: "",
+        transcript: "",
+        words: [],
+        durationSec: 0,
+        visibleTranscript: false
+      },
+      lastEvaluation: null,
+      verificationCode: ""
+    };
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function speakText(text, onEnd) {
+      if (!("speechSynthesis" in window)) {
+        if (onEnd) onEnd();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.95;
+      if (onEnd) utter.onend = onEnd;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function initVocabChips() {
+      const container = document.getElementById("vocabChips");
+      VOCAB_PHRASES.forEach((phrase) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "vocab-chip";
+        btn.textContent = "🔊 " + phrase;
+        btn.addEventListener("click", () => speakText(phrase));
+        container.appendChild(btn);
+      });
+    }
+
+    function checkBrowserCapabilities() {
+      const note = document.getElementById("browserSupportNote");
+      const issues = [];
+      if (!SpeechRecognition) {
+        issues.push("Speech Recognition is not supported in this browser. Use Google Chrome or Microsoft Edge for automatic transcription and pronunciation checking.");
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        issues.push("Microphone recording (getUserMedia) is not supported or requires HTTPS/localhost.");
+      }
+      if (issues.length > 0) {
+        note.innerHTML = "<strong>Browser Notice:</strong> " + issues.join(" ");
+        note.classList.remove("hidden");
+      }
+    }
+
+    function cleanToken(raw) {
+      return raw.replace(/^[^a-zA-Z']+|[^a-zA-Z']+$/g, "").toLowerCase();
+    }
+
+    function countWords(text) {
+      if (!text || !text.trim()) return 0;
+      return text.trim().split(/\s+/).filter((w) => cleanToken(w).length > 0).length;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mins = String(Math.floor(s / 60)).padStart(2, "0");
+      const secs = String(s % 60).padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    function updateWordBadges() {
+      const c1Count = countWords(state[1].transcript);
+      const c2Count = countWords(state[2].transcript);
+
+      const b1 = document.getElementById("c1WordBadge");
+      b1.textContent = `${c1Count} / ${MIN_WORDS_C1} words min`;
+      b1.className = "pill " + (c1Count >= MIN_WORDS_C1 ? "pill-green" : "pill-amber");
+
+      const b2 = document.getElementById("c2WordBadge");
+      b2.textContent = `${c2Count} / ${MIN_WORDS_C2} words min`;
+      b2.className = "pill " + (c2Count >= MIN_WORDS_C2 ? "pill-green" : "pill-amber");
+    }
+
+    const recorders = {};
+
+    function createChallengeRecorder(challengeId) {
+      let mediaRecorder = null;
+      let chunks = [];
+      let stream = null;
+      let recognition = null;
+      let timerInterval = null;
+      let elapsedSec = 0;
+      let finalTranscriptAccum = "";
+      let tokenEntries = [];
+
+      const recBtn = document.getElementById(`recBtn${challengeId}`);
+      const stopBtn = document.getElementById(`stopBtn${challengeId}`);
+      const toggleBtn = document.getElementById(`toggleTrans${challengeId}`);
+      const statusEl = document.getElementById(`status${challengeId}`);
+      const timerEl = document.getElementById(`timer${challengeId}`);
+      const audioEl = document.getElementById(`audio${challengeId}`);
+      const transBox = document.getElementById(`transcriptBox${challengeId}`);
+
+      function renderTranscriptBox() {
+        if (!state[challengeId].visibleTranscript) {
+          transBox.classList.add("hidden");
+          toggleBtn.textContent = "👁 Show Transcript (Read-Only)";
+          return;
+        }
+        transBox.classList.remove("hidden");
+        toggleBtn.textContent = "🙈 Hide Transcript";
+        transBox.textContent = state[challengeId].transcript
+          ? state[challengeId].transcript
+          : "(No speech transcript captured.)";
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        state[challengeId].visibleTranscript = !state[challengeId].visibleTranscript;
+        renderTranscriptBox();
+      });
+
+      async function start() {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch (err) {
+          statusEl.textContent = "Microphone access denied or unavailable.";
+          return;
+        }
+
+        chunks = [];
+        finalTranscriptAccum = "";
+        tokenEntries = [];
+        elapsedSec = 0;
+        timerEl.textContent = "00:00";
+        state[challengeId].visibleTranscript = false;
+        renderTranscriptBox();
+
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          clearInterval(timerInterval);
+          if (stream) {
+            stream.getTracks().forEach((t) => t.stop());
+          }
+          const blob = new Blob(chunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          state[challengeId].audioBlob = blob;
+          if (state[challengeId].audioUrl) {
+            URL.revokeObjectURL(state[challengeId].audioUrl);
+          }
+          state[challengeId].audioUrl = URL.createObjectURL(blob);
+          state[challengeId].durationSec = Math.max(1, elapsedSec);
+
+          audioEl.src = state[challengeId].audioUrl;
+          audioEl.classList.remove("hidden");
+
+          const mergedText = finalTranscriptAccum.trim();
+          state[challengeId].transcript = mergedText;
+
+          const rawTokens = mergedText.split(/\s+/).filter(Boolean);
+          state[challengeId].words = rawTokens.map((raw, idx) => {
+            const cleaned = cleanToken(raw);
+            const matchedConf = tokenEntries[idx] ? tokenEntries[idx].confidence : 0.85;
+            const looksUnknown = cleaned.length >= 4 && !COMMON_ENGLISH_WORDS.has(cleaned) && !/ed$|ing$|s$/.test(cleaned);
+            const lowConf = matchedConf < 0.68;
+            const flagged = cleaned.length > 0 && (lowConf || looksUnknown);
+            return {
+              id: `c${challengeId}-w${idx}-${cleaned}`,
+              challengeId,
+              word: raw,
+              clean: cleaned,
+              confidence: matchedConf,
+              flagged,
+              fixed: false
+            };
+          });
+
+          recBtn.disabled = false;
+          stopBtn.disabled = true;
+          toggleBtn.disabled = false;
+          statusEl.innerHTML = `Saved (${countWords(mergedText)} words, ${formatTime(state[challengeId].durationSec)}). You can listen or re-record.`;
+          updateWordBadges();
+        };
+
+        mediaRecorder.start();
+
+        if (SpeechRecognition) {
+          recognition = new SpeechRecognition();
+          recognition.lang = "en-US";
+          recognition.continuous = true;
+          recognition.interimResults = false;
+
+          recognition.onresult = (event) => {
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              if (event.results[i].isFinal) {
+                const alt = event.results[i][0];
+                const piece = (alt.transcript || "").trim();
+                const conf = typeof alt.confidence === "number" && alt.confidence > 0 ? alt.confidence : 0.82;
+                if (piece) {
+                  finalTranscriptAccum += (finalTranscriptAccum ? " " : "") + piece;
+                  piece.split(/\s+/).filter(Boolean).forEach((w) => {
+                    tokenEntries.push({ word: w, confidence: conf });
+                  });
+                }
+              }
+            }
+          };
+
+          recognition.onerror = () => {};
+
+          try {
+            recognition.start();
+          } catch (_) {}
+        }
+
+        timerInterval = setInterval(() => {
+          elapsedSec += 1;
+          timerEl.textContent = formatTime(elapsedSec);
+        }, 1000);
+
+        recBtn.disabled = true;
+        stopBtn.disabled = false;
+        toggleBtn.disabled = true;
+        statusEl.innerHTML = `<span class="rec-indicator"><span class="dot"></span> Recording... Speak clearly in English</span>`;
+      }
+
+      function stop() {
+        if (recognition) {
+          try { recognition.stop(); } catch (_) {}
+        }
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          mediaRecorder.stop();
+        }
+      }
+
+      recBtn.addEventListener("click", start);
+      stopBtn.addEventListener("click", stop);
+
+      return { start, stop };
+    }
+
+    recorders[1] = createChallengeRecorder(1);
+    recorders[2] = createChallengeRecorder(2);
+
+    function practiceSingleWord(wordObj, cardEl, statusLabelEl) {
+      if (!SpeechRecognition) {
+        statusLabelEl.textContent = "Speech recognition unavailable in this browser.";
+        return;
+      }
+      statusLabelEl.textContent = `Listening for "${wordObj.clean}"...`;
+      const rec = new SpeechRecognition();
+      rec.lang = "en-US";
+      rec.continuous = false;
+      rec.interimResults = false;
+
+      rec.onresult = (event) => {
+        const alt = event.results[0][0];
+        const rawSpoken = (alt.transcript || "").trim();
+        const conf = typeof alt.confidence === "number" && alt.confidence > 0 ? alt.confidence : 0.8;
+        const spokenWords = rawSpoken.split(/\s+/).map(cleanToken);
+        const matches = spokenWords.includes(wordObj.clean);
+
+        if (matches && conf >= 0.62) {
+          wordObj.fixed = true;
+          cardEl.classList.add("fixed");
+          statusLabelEl.textContent = `Great job! "${wordObj.clean}" recognized clearly.`;
+        } else {
+          statusLabelEl.textContent = `Heard "${rawSpoken || "..."}". Try saying "${wordObj.clean}" again.`;
+        }
+        updatePronunciationScoreDisplay();
+      };
+
+      rec.onerror = () => {
+        statusLabelEl.textContent = `Could not hear clearly. Click "Record Word" and try again.`;
+      };
+
+      try {
+        rec.start();
+      } catch (_) {
+        statusLabelEl.textContent = "Could not start microphone for word check.";
+      }
+    }
+
+    function getAllFlaggedWords() {
+      return [...state[1].words, ...state[2].words].filter((w) => w.flagged);
+    }
+
+    function computePronunciationScore() {
+      const flagged = getAllFlaggedWords();
+      const totalWords = countWords(state[1].transcript) + countWords(state[2].transcript);
+      if (totalWords === 0) return 0;
+      const unresolvedCount = flagged.filter((w) => !w.fixed).length;
+      const raw = 10 - unresolvedCount * PRON_PENALTY_PER_WORD;
+      return Math.max(2.0, Math.min(10, Number(raw.toFixed(1))));
+    }
+
+    function updatePronunciationScoreDisplay() {
+      if (!state.lastEvaluation) return;
+      const pronScore = computePronunciationScore();
+      state.lastEvaluation.pronScore = pronScore;
+      const finalScore = Number(
+        (state.lastEvaluation.grammarScore * 0.35 +
+         state.lastEvaluation.fluencyScore * 0.35 +
+         pronScore * 0.30).toFixed(1)
+      );
+      state.lastEvaluation.finalScore = finalScore;
+
+      document.getElementById("pronScoreVal").textContent = `${pronScore.toFixed(1)} / 10`;
+      document.getElementById("finalScoreVal").textContent = `${finalScore.toFixed(1)} / 10`;
+      refreshReceipt();
+    }
+
+    function renderWordTrainer() {
+      const container = document.getElementById("wordTrainerContainer");
+      container.innerHTML = "";
+      const flagged = getAllFlaggedWords();
+
+      if (flagged.length === 0) {
+        container.innerHTML = `<div class="alert-ok" style="grid-column: 1 / -1;">No mispronounced or unclear words detected. Great pronunciation!</div>`;
+        return;
+      }
+
+      flagged.forEach((wObj) => {
+        const card = document.createElement("div");
+        card.className = "word-card" + (wObj.fixed ? " fixed" : "");
+
+        const title = document.createElement("div");
+        title.className = "word-title";
+        title.textContent = `"${wObj.clean}" (Challenge ${wObj.challengeId})`;
+
+        const meta = document.createElement("div");
+        meta.className = "word-meta";
+        meta.textContent = `Confidence: ${Math.round(wObj.confidence * 100)}% • Penalty: -${PRON_PENALTY_PER_WORD} pts`;
+
+        const btnRow = document.createElement("div");
+        btnRow.className = "btn-row";
+        btnRow.style.marginTop = "6px";
+
+        const listenBtn = document.createElement("button");
+        listenBtn.type = "button";
+        listenBtn.className = "btn-secondary";
+        listenBtn.textContent = "🔊 Listen";
+        listenBtn.addEventListener("click", () => speakText(wObj.clean));
+
+        const recWordBtn = document.createElement("button");
+        recWordBtn.type = "button";
+        recWordBtn.className = "btn-outline";
+        recWordBtn.textContent = "🎤 Record Word";
+
+        const feedbackMini = document.createElement("div");
+        feedbackMini.className = "word-meta";
+        feedbackMini.style.marginTop = "8px";
+        feedbackMini.style.marginBottom = "0";
+        feedbackMini.textContent = wObj.fixed
+          ? `Practiced & improved: "${wObj.clean}"`
+          : `Click "Listen", then "Record Word" to practice.`;
+
+        recWordBtn.addEventListener("click", () => practiceSingleWord(wObj, card, feedbackMini));
+
+        btnRow.appendChild(listenBtn);
+        btnRow.appendChild(recWordBtn);
+        card.appendChild(title);
+        card.appendChild(meta);
+        card.appendChild(btnRow);
+        card.appendChild(feedbackMini);
+        container.appendChild(card);
+      });
+    }
+
+    function evaluateSpeaking() {
+      const name = document.getElementById("studentName").value.trim();
+      const section = document.getElementById("studentSection").value.trim();
+      const warnEl = document.getElementById("evalWarning");
+
+      if (!name || !section) {
+        warnEl.textContent = "Please enter your Full Name and Section/Group before evaluating.";
+        warnEl.classList.remove("hidden");
+        return;
+      }
+
+      if (!state[1].audioBlob || !state[2].audioBlob) {
+        warnEl.textContent = "Please complete both Challenge 1 and Challenge 2 recordings before evaluating.";
+        warnEl.classList.remove("hidden");
+        return;
+      }
+
+      warnEl.classList.add("hidden");
+
+      const t1 = state[1].transcript.toLowerCase();
+      const t2 = state[2].transcript.toLowerCase();
+      const w1 = countWords(t1);
+      const w2 = countWords(t2);
+      const totalWords = w1 + w2;
+      const totalSec = Math.max(1, state[1].durationSec + state[2].durationSec);
+      const wpm = Math.round((totalWords / totalSec) * 60);
+
+      const feedback = [];
+
+      let grammarPoints = 10.0;
+      const hasDidResponse = /\b(yes,?\s*i\s*did|no,?\s*i\s*didn'?t|i\s*did|i\s*didn'?t)\b/.test(t1);
+      if (!hasDidResponse) {
+        grammarPoints -= 2.0;
+        feedback.push('Challenge 1: Start with "Yes, I did..." or "No, I didn\'t...".');
+      } else {
+        feedback.push('Good use of "did / didn\'t" in Challenge 1.');
+      }
+
+      if (/\bdidn'?t\s+(visited|decorated|baked|wrapped|watched|went|ate|gave|got|made|stayed|traveled|worked)\b/.test(t1 + " " + t2)) {
+        grammarPoints -= 1.5;
+        feedback.push("Grammar Alert: After 'didn't', use the base verb (e.g., 'didn't visit', NOT 'didn't visited').");
+      }
+
+      const hasThirdPerson = /\b(he|she|my\s+mom|my\s+mother|my\s+dad|my\s+father|my\s+brother|my\s+sister|my\s+friend|my\s+cousin|santa)\b/.test(t2);
+      if (!hasThirdPerson) {
+        grammarPoints -= 2.0;
+        feedback.push('Challenge 2: Use third-person subjects (e.g., "She...", "He...", "My mom...").');
+      } else {
+        feedback.push("Good third-person subject reference in Challenge 2.");
+      }
+
+      const c2PastPattern = /\b(visited|decorated|baked|wrapped|watched|went|ate|gave|got|made|stayed|traveled|worked|bought|sang|listened|played|cleaned|cooked|saw|didn'?t)\b/;
+      if (!c2PastPattern.test(t2)) {
+        grammarPoints -= 2.0;
+        feedback.push("Challenge 2: Include past tense action verbs or 'didn't + verb'.");
+      }
+
+      const grammarScore = Number(Math.max(2.0, Math.min(10, grammarPoints)).toFixed(1));
+
+      const c1Ratio = Math.min(1, w1 / MIN_WORDS_C1);
+      const c2Ratio = Math.min(1, w2 / MIN_WORDS_C2);
+      const lengthFactor = (c1Ratio + c2Ratio) / 2;
+
+      let paceScore = 8.0;
+      if (wpm >= 65 && wpm <= 145) paceScore = 10.0;
+      else if (wpm >= 40) paceScore = 8.0;
+      else paceScore = 6.0;
+
+      const fluencyScore = Number(Math.max(2.0, Math.min(10, lengthFactor * 7.0 + paceScore * 0.30)).toFixed(1));
+
+      if (w1 < MIN_WORDS_C1) {
+        feedback.push(`Challenge 1 has ${w1}/${MIN_WORDS_C1} minimum words. Add more past-tense details.`);
+      } else {
+        feedback.push(`Challenge 1 met the word goal (${w1} words).`);
+      }
+
+      if (w2 < MIN_WORDS_C2) {
+        feedback.push(`Challenge 2 has ${w2}/${MIN_WORDS_C2} minimum words. Describe what someone did and didn't do.`);
+      } else {
+        feedback.push(`Challenge 2 met the word goal (${w2} words).`);
+      }
+
+      const pronScore = computePronunciationScore();
+      const flaggedCount = getAllFlaggedWords().length;
+      if (flaggedCount > 0) {
+        feedback.push(`Detected ${flaggedCount} word(s) with low clarity/pronunciation (-${PRON_PENALTY_PER_WORD} pts each). Use the Word Trainer below to practice.`);
+      } else if (totalWords > 0) {
+        feedback.push("Pronunciation check passed with no flagged words.");
+      }
+
+      const finalScore = Number(
+        (grammarScore * 0.35 + fluencyScore * 0.35 + pronScore * 0.30).toFixed(1)
+      );
+
+      state.lastEvaluation = {
+        studentName: name,
+        section,
+        w1,
+        w2,
+        totalWords,
+        wpm,
+        grammarScore,
+        fluencyScore,
+        pronScore,
+        finalScore,
